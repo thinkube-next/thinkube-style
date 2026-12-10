@@ -27,8 +27,7 @@ export const serviceIcons = [
   "tk_vector",
   "tk_artifact",
   "tk_design",
-  "tk_ai",
-  "tk_llebre"
+  "tk_ai"
 ] as const
 
 export const lucideIcons = [
