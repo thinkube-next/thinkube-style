@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 # Build stage
-FROM {{ container_registry }}/library/node:24-alpine AS build
+FROM {{ container_registry }}/library/node:22-alpine AS build
 WORKDIR /app
 COPY . .
 RUN npm ci
