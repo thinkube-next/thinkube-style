@@ -7,7 +7,8 @@ import { useMemo } from 'react'
 import { cn } from '@/lib/utils'
 
 export interface HealthCheckData {
-  status: 'healthy' | 'unhealthy' | 'unknown' | 'disabled'
+  /** As Thinkube Control's ServiceStatus; `idle`: a gateway service with no pods */
+  status: 'healthy' | 'unhealthy' | 'unknown' | 'disabled' | 'idle'
   checked_at: string
   [key: string]: any
 }
@@ -59,8 +60,8 @@ export function TkHealthChart({
         return 'bg-muted-foreground'
       case 'disabled':
         return 'bg-muted'
-      default:
-        return 'bg-muted-foreground'
+      case 'idle':
+        return 'bg-info'
     }
   }
 
@@ -98,6 +99,10 @@ export function TkHealthChart({
           <div className="flex items-center gap-1">
             <div className="w-2.5 h-2.5 rounded-full bg-muted-foreground" />
             <span>Unknown</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <div className="w-2.5 h-2.5 rounded-full bg-info" />
+            <span>Idle</span>
           </div>
         </div>
       )}

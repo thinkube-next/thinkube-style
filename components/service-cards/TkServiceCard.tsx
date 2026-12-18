@@ -43,7 +43,8 @@ export interface TkServiceData {
   isFavorite?: boolean
   canBeDisabled?: boolean
   gpuCount?: number
-  healthStatus: "healthy" | "unhealthy" | "unknown" | "disabled"
+  /** As Thinkube Control's ServiceStatus; `idle`: a gateway service with no pods */
+  healthStatus: "healthy" | "unhealthy" | "unknown" | "disabled" | "idle"
   podStatus?: string
   lastChecked?: string
 }
@@ -72,6 +73,7 @@ const healthToIndicatorStatus = {
   unhealthy: "unhealthy",
   unknown: "warning",
   disabled: "pending",
+  idle: "idle",
 } as const
 
 /** Map health status to TkBadge status prop. */
@@ -80,6 +82,7 @@ const healthToBadgeStatus = {
   unhealthy: "unhealthy",
   unknown: "warning",
   disabled: "pending",
+  idle: "idle",
 } as const
 
 const healthLabel: Record<string, string> = {
@@ -87,6 +90,7 @@ const healthLabel: Record<string, string> = {
   unhealthy: "Unhealthy",
   unknown: "Unknown",
   disabled: "Disabled",
+  idle: "Idle",
 }
 
 const typeBadgeCategoryMap = {
@@ -284,7 +288,9 @@ export function TkServiceCard<T extends TkServiceData>({
                       ? "Service is not responding"
                       : healthStatus === "disabled"
                         ? "Service is disabled"
-                        : "Health status unknown"
+                        : healthStatus === "idle"
+                          ? "No pods now: the gateway starts one when a request comes"
+                          : "Health status unknown"
                 }
               >
                 <TkStatusIndicator

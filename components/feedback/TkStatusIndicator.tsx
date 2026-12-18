@@ -10,6 +10,7 @@ const statusColors = {
   unhealthy: "bg-destructive",
   pending: "bg-warning animate-pulse",
   warning: "bg-warning",
+  idle: "bg-info",
 } as const
 
 const sizes = {

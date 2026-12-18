@@ -12,6 +12,7 @@ const statusMap = {
   pending: "secondary",
   warning: "warning",
   active: "default",
+  idle: "info",
 } as const
 
 const categoryMap = {

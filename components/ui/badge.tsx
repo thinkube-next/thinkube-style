@@ -24,6 +24,8 @@ const badgeVariants = cva(
           "border-[var(--color-success)] bg-[var(--color-success)]/10 text-foreground",
         warning:
           "border-[var(--color-warning)] bg-[var(--color-warning)]/25 text-foreground",
+        info:
+          "border-info bg-info/10 text-foreground",
       },
     },
     defaultVariants: {
