@@ -86,7 +86,7 @@
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.8",
     "sonner": "^2.0.8",
-    "tailwind-merge": "^2.6.0"
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
