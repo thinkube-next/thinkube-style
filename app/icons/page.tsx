@@ -14,14 +14,14 @@ import { logoIcons, serviceIcons, lucideIcons, charIcons } from "@/lib/brand-ico
 
 const GROUPS: { title: string; description: string; names: readonly string[]; size: number }[] = [
   { title: "Logos", description: "Drawn by brand/build_logo.py.", names: logoIcons, size: 72 },
-  { title: "Service icons", description: "Thinkube symbols in the hexagon, drawn in brand/icons.mjs.", names: serviceIcons, size: 40 },
+  { title: "Service icons", description: "Open sketch symbols from brand/artwork/sketch.", names: serviceIcons, size: 40 },
   {
     title: "Lucide icons",
-    description: "Lucide icons in the hexagon. Add one with node brand/add_lucide.mjs <name> && node brand/build_icons.mjs.",
+    description: "Unframed Lucide UI icons. Add one with node brand/add_lucide.mjs <name> && node brand/build_icons.mjs.",
     names: lucideIcons,
     size: 40,
   },
-  { title: "Characters", description: "Digits and letters in the hexagon, from brand/chars.json.", names: charIcons, size: 32 },
+  { title: "Characters", description: "Unframed digits and letters, from brand/chars.json.", names: charIcons, size: 32 },
 ];
 
 export default function IconsPage() {

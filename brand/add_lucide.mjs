@@ -1,10 +1,10 @@
 // Copyright Alejandro Martínez Corriá and the Thinkube contributors
 // SPDX-License-Identifier: Apache-2.0
 
-// Add Lucide icons to the hexagon set.
+// Add Lucide icons to the open icon set.
 //
 // Downloads each named icon from lucide-static into brand/lucide/, at the
-// lucide-react version this package depends on (so the hexagon icons show the
+// lucide-react version this package depends on (so the open icons show the
 // same drawing as the app), then writes public/icons/lucide/<name>.svg.
 // Names are the Lucide file names, as listed on lucide.dev: "server", "git-branch".
 //
@@ -28,7 +28,7 @@ function lucideVersion() {
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
-  options: { color: { type: 'string', default: '#006680' }, out: { type: 'string', default: DEFAULT_OUT } },
+  options: { color: { type: 'string', default: '#102f35' }, out: { type: 'string', default: DEFAULT_OUT } },
 });
 if (positionals.length === 0) {
   console.error('Usage: node brand/add_lucide.mjs <name> [<name> ...]  (names as on lucide.dev, e.g. "git-branch")');

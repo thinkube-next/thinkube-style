@@ -1,0 +1,27 @@
+/* Documentation: a quiet contents rail and compact editorial typography. */
+.tk-doc { font: 400 14px/1.5 var(--font-poppins); color: var(--foreground); background: var(--background); min-height: 100%; }
+.tk-doc-top { position: sticky; top: 0; z-index: 3; min-height: 56px; padding: 8px max(20px, calc((100% - 680px)/2)); display: flex; align-items: center; gap: 12px; background: var(--background); }
+.tk-doc-top button { border: 0; background: transparent; padding: 6px; cursor: pointer; color: var(--muted-foreground); }
+.tk-doc-actions { display: flex; align-items: center; margin-left: auto; gap: 10px; white-space: nowrap; font-size: 11px; }
+.tk-doc-contents { display: none; position: absolute; top: 56px; left: 20px; width: min(250px, calc(100vw - 40px)); max-height: calc(100dvh - 80px); overflow: auto; padding: 16px; border: 1px solid var(--border); background: var(--background); z-index: 4; }
+.tk-doc[data-contents-open="true"] .tk-doc-contents { display: block; }
+.tk-doc-contents a, .tk-doc-contents button { display: block; text-align: left; width: 100%; font: 400 12px/1.5 var(--font-poppins); color: var(--muted-foreground); padding: 5px 0; background: none; border: 0; text-decoration: none; }
+.tk-doc-contents a:hover, .tk-doc-contents a[aria-current="page"], .tk-doc-contents button:hover { color: var(--brand-secondary-text); }
+.tk-doc-contents a[aria-current="page"] { font-weight: 600; }
+.tk-doc-contents ul { list-style: none; padding: 0; margin: 0; }
+.tk-doc-article { max-width: 680px; margin: auto; padding: 32px 0 60px; width: calc(100% - 40px); min-width: 0; overflow-wrap: break-word; }
+.tk-doc-article h1 { font: 400 clamp(32px, 4vw, 44px)/1.15 var(--font-fraunces); letter-spacing: -.025em; color: var(--heading); margin: 0 0 14px; }
+.tk-doc-article h2 { font: 500 21px/1.35 var(--font-poppins); color: var(--heading); margin: 26px 0 8px; }
+.tk-doc-article h3 { font: 500 17px/1.4 var(--font-poppins); color: var(--heading); margin: 20px 0 6px; }
+.tk-doc-article :where(p, li) { font: 400 18px/1.4 var(--font-fraunces); margin: 0 0 12px; }
+.tk-doc-article .tk-doc-lede { font: 400 17px/1.45 var(--font-poppins); color: var(--muted-foreground); margin: 0 0 20px; }
+.tk-doc-article a { color: var(--brand-secondary-text); text-underline-offset: 3px; }
+.tk-doc-article :where(ol, ul) { padding-left: 24px; }
+.tk-doc-article code { font: 400 .8em/1.5 var(--font-mono); background: var(--secondary); }
+.tk-doc-article pre { overflow: auto; padding: 12px 16px; background: var(--secondary); font: 400 13px/1.55 var(--font-mono); }
+.tk-doc-article pre code { font-size: inherit; }
+.tk-doc-article blockquote { border-left: 1px solid var(--brand-secondary); padding: 2px 0 2px 16px; margin: 18px 0; }
+.tk-doc-article :where(h1,h2,h3,h4) { scroll-margin-top: 72px; }
+@media (min-width: 1180px) {
+  .tk-doc-contents { position: fixed; top: 100px; right: calc(50% + 378px); left: auto; width: 184px; max-height: calc(100dvh - 125px); padding: 0 15px 0 0; border: 0; border-right: 1px solid var(--border); background: transparent; }
+}

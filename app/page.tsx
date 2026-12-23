@@ -13,7 +13,7 @@ export default function Home() {
     {
       icon: Palette,
       title: "Design Tokens",
-      description: "OKLch color palette with teal primary, warm backgrounds, and proven semantic colors for status indicators",
+      description: "Petrol and turquoise, neutral light and dark surfaces, and semantic colors for status indicators",
     },
     {
       icon: Shield,
@@ -135,3 +135,4 @@ export default function Home() {
     </TkPageWrapper>
   );
 }
+

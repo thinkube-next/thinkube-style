@@ -8,7 +8,7 @@
 import { useState, useEffect, ReactNode } from "react"
 import { Button } from "@/components/ui/button"
 import { ChevronLeft, ChevronRight, LucideIcon } from "lucide-react"
-import { TkBrandIcon } from "../brand-icons/TkBrandIcon"
+import { TkBrandIcon, TkProductLogo } from "../brand-icons/TkBrandIcon"
 
 export interface TkNavItem {
   id: string
@@ -31,6 +31,8 @@ interface TkVerticalNavProps {
   collapsed?: boolean
   onCollapsedChange?: (collapsed: boolean) => void
   className?: string
+  showHeader?: boolean
+  showCollapseControl?: boolean
 }
 
 export function TkVerticalNav({
@@ -39,10 +41,12 @@ export function TkVerticalNav({
   onItemClick,
   renderLink,
   logoIcon = "tk_logo",
-  logoText = "Thinkube",
+  logoText = "thinkube",
   collapsed: controlledCollapsed,
   onCollapsedChange,
   className = "",
+  showHeader = true,
+  showCollapseControl = true,
 }: TkVerticalNavProps) {
   const [internalCollapsed, setInternalCollapsed] = useState(false)
   const isCollapsed = controlledCollapsed !== undefined ? controlledCollapsed : internalCollapsed
@@ -93,23 +97,23 @@ export function TkVerticalNav({
     }
   }
 
-  const activeClass = "bg-secondary text-foreground font-semibold border-l-4 border-l-[color:var(--brand-secondary)]"
-  const inactiveClass = "text-muted-foreground hover:bg-secondary/50 hover:text-foreground"
+  const activeClass = "text-foreground font-medium border-l border-l-[color:var(--brand-secondary)] bg-secondary"
+  const inactiveClass = "border-l border-l-transparent text-muted-foreground hover:bg-secondary hover:text-foreground"
 
   const renderNavItem = (item: TkNavItem, isChild = false) => {
     const isActive = activeItem === item.id
     const iconSize = isChild ? "w-4 h-4" : "w-5 h-5"
     const brandIconSize = isChild ? 16 : 20
 
-    const className = `w-full flex items-center gap-3 px-3 py-2 transition-colors ${
+    const className = `w-full flex items-center gap-2 px-3 py-1.5 transition-colors ${
       isActive ? activeClass : inactiveClass
     }`
 
     const content = (
       <>
         {item.lucideIcon && <item.lucideIcon className={`${iconSize} flex-shrink-0`} />}
-        {item.brandIcon && <TkBrandIcon icon={item.brandIcon} alt={item.label} size={brandIconSize} />}
-        {!isCollapsed && <span className="text-sm text-left">{item.label}</span>}
+        {item.brandIcon && <TkBrandIcon icon={item.brandIcon} alt="" size={brandIconSize} />}
+        <span className={isCollapsed ? "sr-only" : "text-xs text-left"}>{item.label}</span>
       </>
     )
 
@@ -118,7 +122,7 @@ export function TkVerticalNav({
     }
 
     return (
-      <button onClick={() => handleItemClick(item)} className={className}>
+      <button type="button" aria-label={item.label} aria-current={isActive ? "page" : undefined} onClick={() => handleItemClick(item)} className={className}>
         {content}
       </button>
     )
@@ -127,36 +131,38 @@ export function TkVerticalNav({
   return (
     <aside
       className={`${
-        isCollapsed ? "w-16" : "w-64"
-      } bg-card border-r border-border flex flex-col transition-all duration-300 ${className}`}
+        isCollapsed ? "w-12" : "w-48"
+      } bg-background border-r border-border flex flex-col shrink-0 ${className}`}
     >
-      <div className="h-16 flex items-center justify-between px-4 border-b border-border">
+      {showHeader && <div className="h-14 flex items-center justify-between px-3 border-b border-border">
         {!isCollapsed && (
           <div className="flex items-center gap-2">
-            <TkBrandIcon icon={logoIcon} alt={logoText} size={32} />
-            <span className="font-semibold text-[color:var(--heading)]">{logoText}</span>
+            {logoIcon === "tk_logo" && logoText.toLowerCase() === "thinkube" ? <TkProductLogo width={112} /> : <><TkBrandIcon icon={logoIcon} alt="" size={24} /><span className="text-sm font-medium">{logoText}</span></>}
           </div>
         )}
         {isCollapsed && <TkBrandIcon icon={logoIcon} alt={logoText} size={32} className="mx-auto" />}
-      </div>
+      </div>}
 
-      <nav className="flex-1 overflow-y-auto p-2">
+      <nav aria-label="Main navigation" className="flex-1 overflow-y-auto py-2">
         {items.map((item) => (
-          <div key={item.id} className="mb-1">
+          <div key={item.id}>
             {!item.isGroup ? (
               renderNavItem(item)
             ) : (
               <>
                 <button
+                  type="button"
+                  aria-label={item.label}
+                  aria-expanded={!isCollapsed && expandedGroups.includes(item.id)}
                   onClick={() => handleItemClick(item)}
-                  className={`w-full flex items-center gap-3 px-3 py-2 ${inactiveClass} transition-colors ${
+                  className={`w-full flex items-center gap-2 px-3 py-1.5 ${inactiveClass} transition-colors ${
                     isCollapsed ? "" : "justify-between"
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     {item.lucideIcon && <item.lucideIcon className="w-5 h-5 flex-shrink-0" />}
-                    {item.brandIcon && <TkBrandIcon icon={item.brandIcon} alt={item.label} size={20} />}
-                    {!isCollapsed && <span className="text-sm font-medium text-left">{item.label}</span>}
+                    {item.brandIcon && <TkBrandIcon icon={item.brandIcon} alt="" size={20} />}
+                    {!isCollapsed && <span className="text-xs font-medium text-left">{item.label}</span>}
                   </div>
                   {!isCollapsed && (
                     <ChevronRight
@@ -167,7 +173,7 @@ export function TkVerticalNav({
                   )}
                 </button>
                 {!isCollapsed && expandedGroups.includes(item.id) && item.children && (
-                  <div className="ml-8 mt-1 space-y-1">
+                  <div className="ml-4 border-l border-border">
                     {item.children.map((child) => (
                       <div key={child.id}>{renderNavItem(child, true)}</div>
                     ))}
@@ -179,10 +185,11 @@ export function TkVerticalNav({
         ))}
       </nav>
 
-      <div className="p-2 border-t border-border">
+      {showCollapseControl && <div className="p-2 border-t border-border">
         <Button
           variant="ghost"
           size="sm"
+          aria-label={isCollapsed ? "Expand navigation" : "Collapse navigation"}
           onClick={() => handleCollapsedChange(!isCollapsed)}
           className="w-full"
         >
@@ -195,7 +202,8 @@ export function TkVerticalNav({
             </>
           )}
         </Button>
-      </div>
+      </div>}
     </aside>
   )
 }
+

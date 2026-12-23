@@ -7,24 +7,17 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
 import './globals.css';
-import '@fontsource/poppins/300.css';
-import '@fontsource/poppins/400.css';
-import '@fontsource/poppins/500.css';
-import '@fontsource/poppins/600.css';
-import '@fontsource/poppins/700.css';
-import '@fontsource/noto-sans-mono/400.css';
-import '@fontsource/noto-sans-mono/500.css';
-import '@fontsource/noto-sans-mono/600.css';
-import '@fontsource/noto-sans-mono/700.css';
 
 import { TkThemeProvider } from '@/components/theme/theme-provider';
 import { TkAppLayout } from '@/components/TkAppLayout';
 import type { TkNavItem } from '@/components/TkAppLayout';
 import { TkThemeToggle } from '@/components/theme';
+import { TkDocumentationLayout } from '@/components/utilities';
 import { TkToaster } from '@/components/feedback';
 import { LayoutDashboard, Component, Shield, Palette, FileText, Bell, Layers, Container, Sliders, Settings, Activity, BarChart3, Wrench, Rocket, Droplets, Ruler, Shapes } from 'lucide-react';
 
 import HomePage from './page';
+import DesignSystemPage from './design-system/page';
 import ButtonsBadgesPage from './buttons-badges/page';
 import FormsInputsPage from './forms-inputs/page';
 import CardsDataPage from './cards-data/page';
@@ -49,6 +42,7 @@ const navigationItems: TkNavItem[] = [
     lucideIcon: LayoutDashboard,
     href: "/",
   },
+  { id: "brand-system", label: "Brand system", lucideIcon: Palette, href: "/design-system" },
   {
     id: "components",
     label: "Components",
@@ -106,8 +100,8 @@ function DemoAppLayout({ children }: { children: React.ReactNode }) {
       renderLink={({ to, className, children }) => (
         <Link to={to} className={className}>{children}</Link>
       )}
-      logoText="Thinkube"
-      topBarTitle="Thinkube Style Guide"
+      logoText="thinkube"
+      topBarTitle="Style guide"
       topBarContent={<TkThemeToggle />}
     >
       {children}
@@ -115,18 +109,23 @@ function DemoAppLayout({ children }: { children: React.ReactNode }) {
   );
 }
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <TkThemeProvider
-      attribute="class"
-      defaultTheme="system"
-      enableSystem
-      disableTransitionOnChange
-    >
-      <BrowserRouter>
-        <DemoAppLayout>
-          <Routes>
+function StyleGuide() {
+  const { pathname } = useLocation();
+  if (pathname === "/documentation-preview") {
+    return <TkDocumentationLayout product="trainer" version="Preview" actions={<TkThemeToggle />}
+      contents={<ul><li><a href="#overview" aria-current="page">Overview</a></li><li><a href="#jobs">Forge jobs</a></li><li><Link to="/design-system">Back to brand system</Link></li></ul>}>
+      <h1 id="overview">Running Forge jobs</h1>
+      <p className="tk-doc-lede">A documentation layout for thinkube trainer.</p>
+      <p>The standalone trainer is intended to execute Forge jobs on a machine with GPU resources.</p>
+      <h2 id="jobs">Forge jobs</h2>
+      <p>Keep installation and operation instructions concise, and identify the product in the header.</p>
+      <blockquote><p>This is a layout preview, not an installation guide.</p></blockquote>
+    </TkDocumentationLayout>;
+  }
+  return <DemoAppLayout><Routes>
+    
             <Route path="/" element={<HomePage />} />
+            <Route path="/design-system" element={<DesignSystemPage />} />
             <Route path="/buttons-badges" element={<ButtonsBadgesPage />} />
             <Route path="/forms-inputs" element={<FormsInputsPage />} />
             <Route path="/cards-data" element={<CardsDataPage />} />
@@ -143,10 +142,22 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
             <Route path="/installation-progress-demo" element={<InstallationProgressDemoPage />} />
             <Route path="/installer-welcome" element={<InstallerWelcomePage />} />
             <Route path="/test-minimal" element={<TestMinimalPage />} />
-          </Routes>
-        </DemoAppLayout>
+          </Routes></DemoAppLayout>;
+}
+
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <TkThemeProvider
+      attribute="class"
+      defaultTheme="system"
+      enableSystem
+      disableTransitionOnChange
+    >
+      <BrowserRouter>
+        <StyleGuide />
         <TkToaster />
       </BrowserRouter>
     </TkThemeProvider>
   </React.StrictMode>
 );
+

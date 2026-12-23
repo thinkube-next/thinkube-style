@@ -1,4 +1,4 @@
-# Thinkube Style
+# thinkube style
 
 A React component library for Thinkube applications, and a style-guide app that shows every component. Built with Vite, Tailwind CSS and shadcn/ui.
 
@@ -104,9 +104,9 @@ All components use the CSS variables in `styles.css`. Each has a light value
 on it:
 
 ```css
---primary              /* logo teal #006680 in light, icon cream #ede4d6 in dark */
+--primary              /* contrast-safe teal #076b5d in light, turquoise #37d9ba in dark */
 --brand-secondary      /* brand marks: selected menu bar, active tab */
---heading              /* headings: text colour in light, cream in dark */
+--heading              /* headings: petrol in light, porcelain in dark */
 --success              /* green states */
 --warning              /* yellow states */
 --destructive          /* red states; --destructive-fill for a red fill with white text */
@@ -128,15 +128,14 @@ use it.
 
 ### Palette
 
-`brand/build_palette.mjs` builds the palette from the logo teal and the icon
-cream and writes it to three places: a block in `styles.css`,
+`brand/build_palette.mjs` builds the palette from the teal accent and the legacy sand data scale and writes it to three places: a block in `styles.css`,
 `tailwind-palette.css` and `lib/palette.ts`. Change the script and run it;
 do not edit the generated values.
 
 | Tokens | Theme | Use |
 |---|---|---|
-| `--tk-teal-50` … `--tk-teal-950` | fixed | tints and shades of the logo teal |
-| `--tk-sand-50` … `--tk-sand-950` | fixed | the icon cream through caramel to brown |
+| `--tk-teal-50` … `--tk-teal-950` | fixed | tints and shades of the teal accent |
+| `--tk-sand-50` … `--tk-sand-950` | fixed | legacy sand data scale |
 | `--tk-tide-1` … `7`, `--tk-dusk-1` … `7` | fixed | gradients from the teal to yellow, and to pink |
 | `--chart-1` … `--chart-8` | light / dark | chart series, in a fixed order |
 | `--seq-<name>-1` … `7` | light / dark | amounts, low to high: `tide`, `dusk`, `teal`, `sand` |
@@ -161,8 +160,11 @@ every diverging scale has a grey middle; it writes nothing if a check fails.
 
 ### Typography
 
-- **All text**: Poppins (`--font-poppins`)
-- **Code**: Noto Sans Mono (`--font-noto-sans-mono`)
+- **Application UI**: Poppins (`--font-poppins`)
+- **Editorial and presentations**: Fraunces (`--font-fraunces`)
+- **Code**: JetBrains Mono (`--font-mono`; previous token remains an alias)
+
+Read [the brand system and usage guide](brand/DESIGN_SYSTEM.md) for product lockups, documentation layouts, presentation CSS and video opening. The fonts are bundled and licensed under the SIL OFL.
 
 ## Documentation
 
@@ -244,3 +246,4 @@ This is a Thinkube internal project. For contributions:
 Copyright Alejandro Martínez Corriá and the Thinkube contributors
 
 Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) file for details.
+

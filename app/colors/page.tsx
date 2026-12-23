@@ -102,7 +102,7 @@ export default function ColorsPage() {
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             <ColorPair label="Success" bg="--success" fg="--success-foreground" />
             <ColorPair label="Warning" bg="--warning" fg="--warning-foreground" />
-            <ColorPair label="Destructive" bg="--destructive" fg="--destructive-foreground" />
+            <ColorPair label="Destructive fill" bg="--destructive-fill" fg="--destructive-foreground" />
             <ColorPair label="Info" bg="--info" fg="--info-foreground" />
           </div>
         </TkCardContent>
@@ -131,19 +131,16 @@ export default function ColorsPage() {
       {/* Icon color options — switch to dark mode to compare */}
       <TkCard className="mb-8">
         <TkCardHeader>
-          <TkCardTitle>Dark Mode Icon Color Options</TkCardTitle>
+          <TkCardTitle>Monochrome Brand Marks</TkCardTitle>
           <TkCardDescription>
-            Switch to dark mode to compare these options. The icons use the logo teal in light mode and Soft Parchment (#ede4d6) in dark mode.
+            Petrol on light surfaces and porcelain on dark surfaces. Turquoise is reserved for emphasis.
           </TkCardDescription>
         </TkCardHeader>
         <TkCardContent>
           {(() => {
             const icons = ["tk_logo", "tk_ai", "tk_dashboard", "tk_code", "tk_data", "tk_devops"];
             const options = [
-              { label: "Current (teal / Soft Parchment)", color: undefined, hex: "#006680 / #ede4d6" },
-              { label: "Warm Cream", color: "#f2ebe0", hex: "#f2ebe0" },
-              { label: "Soft Parchment", color: "#ede4d6", hex: "#ede4d6" },
-              { label: "Light Sand", color: "#f5efe6", hex: "#f5efe6" },
+              { label: "Theme-aware mark", color: undefined, hex: "#102F35 / #EDF4F1" },
             ];
             return (
               <div className="space-y-6">
@@ -179,3 +176,4 @@ export default function ColorsPage() {
     </TkPageWrapper>
   );
 }
+

@@ -54,7 +54,7 @@ export function PaletteSections() {
         <TkCardHeader>
           <TkCardTitle>Brand Families</TkCardTitle>
           <TkCardDescription>
-            Tints and shades of the logo teal and the icon cream, the same in both themes:
+            Tints and shades of the teal accent and the legacy sand data scale, the same in both themes:
             --tk-teal-50 … --tk-teal-950 and --tk-sand-50 … --tk-sand-950.
           </TkCardDescription>
         </TkCardHeader>
@@ -68,7 +68,7 @@ export function PaletteSections() {
         <TkCardHeader>
           <TkCardTitle>Gradients</TkCardTitle>
           <TkCardDescription>
-            From the logo teal through neighbouring hues: --tk-tide-1 … 7 and --tk-dusk-1 … 7.
+            From the teal accent through neighbouring hues: --tk-tide-1 … 7 and --tk-dusk-1 … 7.
           </TkCardDescription>
         </TkCardHeader>
         <TkCardContent>
@@ -121,3 +121,4 @@ export function PaletteSections() {
     </>
   );
 }
+
