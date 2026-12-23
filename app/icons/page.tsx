@@ -10,33 +10,39 @@ import { TkPageWrapper } from "@/components/utilities";
 import { TkCard, TkCardContent, TkCardDescription, TkCardHeader, TkCardTitle } from "@/components/cards-data";
 import { TkBrandIcon } from "@/components/brand-icons";
 import { TkInput } from "@/components/forms-inputs";
-import { logoIcons, serviceIcons, lucideIcons, charIcons } from "@/lib/brand-icons";
+import { logoIcons, serviceIcons, sketchNames, charIcons } from "@/lib/brand-icons";
 
 const GROUPS: { title: string; description: string; names: readonly string[]; size: number }[] = [
   { title: "Logos", description: "Drawn by brand/build_logo.py.", names: logoIcons, size: 72 },
-  { title: "Service icons", description: "Thinkube symbols in the hexagon, drawn in brand/icons.mjs.", names: serviceIcons, size: 40 },
+  { title: "Service icons", description: "Open sketch symbols from brand/artwork/sketch.", names: serviceIcons, size: 40 },
   {
-    title: "Lucide icons",
-    description: "Lucide icons in the hexagon. Add one with node brand/add_lucide.mjs <name> && node brand/build_icons.mjs.",
-    names: lucideIcons,
-    size: 40,
+    title: "Interface sketches",
+    description: "Commands, navigation and status symbols. Use the sketch/ prefix with these names. Try each drawing at control sizes.",
+    names: sketchNames,
+    size: 24,
   },
-  { title: "Characters", description: "Digits and letters in the hexagon, from brand/chars.json.", names: charIcons, size: 32 },
+  { title: "Characters", description: "Unframed digits and letters, from brand/chars.json.", names: charIcons, size: 32 },
 ];
 
 export default function IconsPage() {
   const [query, setQuery] = useState("");
+  const [size, setSize] = useState(24);
   const q = query.trim().toLowerCase();
 
   return (
     <TkPageWrapper
       title="Icons"
-      description="Every icon in public/icons, listed from lib/brand-icons.ts. Use the name shown under an icon: <TkBrandIcon icon=&quot;lucide/server&quot; alt=&quot;Servers&quot; />"
+      description="Use TkBrandIcon with the names below, or import a drawing from thinkube-style/components/sketch."
     >
       <div className="mb-6 max-w-sm">
         <TkInput placeholder="Search icons" value={query} onChange={(e) => setQuery(e.target.value)} />
       </div>
 
+      <div className="flex items-center gap-2 mb-4 text-sm">
+        Interface size
+        {[16, 20, 24, 40].map(n => <button key={n} aria-pressed={size === n} onClick={() => setSize(n)}
+          className="border border-border px-3 py-1 aria-pressed:bg-primary aria-pressed:text-primary-foreground">{n}</button>)}
+      </div>
       {GROUPS.map((group) => {
         const names = group.names.filter((n) => n.toLowerCase().includes(q));
         if (names.length === 0) return null;
@@ -52,8 +58,8 @@ export default function IconsPage() {
               <div className="grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-3">
                 {names.map((name) => (
                   <div key={name} className="flex flex-col items-center gap-2 p-3 border border-border min-w-0">
-                    <TkBrandIcon icon={name} alt={name} size={group.size} />
-                    <code className="text-[10px] font-mono text-muted-foreground text-center break-all">{name}</code>
+                    <TkBrandIcon icon={name} alt={name} size={group.names === sketchNames ? size : group.size} />
+                    <code className="text-[10px] font-mono text-muted-foreground text-center break-words">{name.replace(/^sketch\//, "")}</code>
                   </div>
                 ))}
               </div>

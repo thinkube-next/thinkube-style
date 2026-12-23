@@ -4,7 +4,7 @@
  */
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { AlertCircle } from "lucide-react"
+import { AlertCircle } from "@/components/sketch"
 import { ReactNode } from "react"
 
 interface TkErrorAlertProps {

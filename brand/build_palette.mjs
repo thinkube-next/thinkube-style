@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // Write the Thinkube colour palette, built from the two brand colours
-// (the logo teal and the icon cream):
+// (the petrol–turquoise identity (sand is a legacy data scale)):
 //   styles.css             the block between "palette:begin" and "palette:end"
 //   tailwind-palette.css   Tailwind colour names for every palette token
 //   lib/palette.ts         the same values for chart code
@@ -30,7 +30,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-export const BRAND = { teal: '#006680', cream: '#ede4d6' };
+export const BRAND = { teal: '#076b5d', cream: '#ede4d6', petrol: '#102f35', turquoise: '#37d9ba', porcelain: '#edf4f1', graphite: '#142326' };
 
 // ---- colour maths: sRGB <-> OKLab/OKLCH, gamut mapping, contrast, CVD ----
 
@@ -184,7 +184,7 @@ export const CHART = [
 // each reads as a colour, 3:1 against the card, and neighbours at least 8
 // apart (OKLab x 100) under protanopia and deuteranopia and 15 apart under
 // normal vision.
-const SURFACE = { light: '#ffffff', dark: '#003240' };
+const SURFACE = { light: '#ffffff', dark: '#192b2e' };
 const BAND = { light: [0.43, 0.77], dark: [0.48, 0.67] };
 const CHROMA_FLOOR = 0.1, CONTRAST_MIN = 3, CVD_MIN = 8, NORMAL_MIN = 15;
 
@@ -401,3 +401,4 @@ function main() {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) main();
+

@@ -5,7 +5,7 @@
 
 import { useCallback, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
-import { Upload, X, File as FileIcon } from "lucide-react"
+import { Upload, X, File as FileIcon } from "@/components/sketch"
 
 export interface TkDropZoneProps {
   /** Field label displayed above the drop area */

@@ -7,3 +7,6 @@ export { TkSeparator, TkSeparatorRoot } from "./TkSeparator"
 export { TkAvatar, TkAvatarRoot, TkAvatarFallback, TkAvatarImage } from "./TkAvatar"
 export { TkPageWrapper } from "./TkPageWrapper"
 export { TkAppHeader } from "./TkAppHeader"
+
+export { TkDocumentationLayout } from "./TkDocumentationLayout"
+export type { TkDocumentationLayoutProps } from "./TkDocumentationLayout"

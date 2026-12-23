@@ -4,7 +4,7 @@
  */
 
 import { TkButton } from "./TkButton"
-import { Loader2 } from "lucide-react"
+import { Loader2 } from "@/components/sketch"
 import { ComponentProps } from "react"
 
 type TkLoadingButtonProps = ComponentProps<typeof TkButton> & {

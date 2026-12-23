@@ -6,13 +6,13 @@
 "use client"
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { LucideIcon } from "lucide-react"
+import { SketchIcon } from "@/components/sketch"
 import { ReactNode } from "react"
 
 interface TkTabItem {
   value: string
   label: string
-  icon?: LucideIcon
+  icon?: SketchIcon
   content: ReactNode
 }
 
@@ -31,7 +31,7 @@ export function TkTabs({ tabs, defaultValue, className = "" }: TkTabsProps) {
 
   return (
     <Tabs defaultValue={initialValue} className={`w-full ${className}`}>
-      <TabsList>
+      <TabsList className="max-w-full h-auto flex-wrap">
         {tabs.map((tab) => (
           <TabsTrigger key={tab.value} value={tab.value}>
             {tab.icon && <tab.icon className="h-4 w-4 mr-2" />}

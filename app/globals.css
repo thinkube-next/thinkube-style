@@ -5,17 +5,10 @@
 
 @import "tailwindcss";
 
-@import "@fontsource/poppins/300.css";
-@import "@fontsource/poppins/400.css";
-@import "@fontsource/poppins/500.css";
-@import "@fontsource/poppins/600.css";
-@import "@fontsource/poppins/700.css";
-@import "@fontsource/noto-sans-mono/400.css";
-@import "@fontsource/noto-sans-mono/500.css";
-@import "@fontsource/noto-sans-mono/600.css";
-@import "@fontsource/noto-sans-mono/700.css";
 
 @import "../styles.css";
+@import "../documentation.css";
+@import "../presentation.css";
 @import "../tailwind-palette.css";
 
 @variant dark (.dark &);
@@ -52,6 +45,8 @@
   --color-brand-secondary-foreground: var(--brand-secondary-foreground);
   --color-brand-secondary-text: var(--brand-secondary-text);
 
+  --font-heading: var(--font-poppins);
+  --font-display: var(--font-fraunces);
   --default-font-family: var(--font-poppins), system-ui, -apple-system, sans-serif;
   --default-transition-duration: 150ms;
 
@@ -61,3 +56,4 @@
   --radius-xl: 0rem;
   --radius-2xl: 0rem;
 }
+

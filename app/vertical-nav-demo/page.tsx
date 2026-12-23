@@ -10,7 +10,7 @@ import { TkPageWrapper } from "@/components/utilities";
 import { TkCard, TkCardContent, TkCardDescription, TkCardHeader, TkCardTitle } from "@/components/cards-data";
 import { TkVerticalNav } from "@/components/navigation/TkVerticalNav";
 import type { TkNavItem } from "@/components/navigation/TkVerticalNav";
-import { LayoutDashboard, Boxes, Layers, Container, Puzzle, Shield, Sliders, Lock, Key } from "lucide-react";
+import { LayoutDashboard, Boxes, Layers, Container, Puzzle, Shield, Sliders, Lock, Key } from "@/components/sketch";
 
 const demoItems: TkNavItem[] = [
   {
@@ -51,7 +51,7 @@ export default function VerticalNavDemoPage() {
       title="Vertical Navigation Demo"
       description="Interactive demo of TkVerticalNav — the same component used by the style guide sidebar"
     >
-      <div className="grid lg:grid-cols-[auto_1fr] gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-[auto_minmax(0,1fr)] gap-6">
         <div className="h-[500px] border border-border overflow-hidden">
           <TkVerticalNav
             items={demoItems}

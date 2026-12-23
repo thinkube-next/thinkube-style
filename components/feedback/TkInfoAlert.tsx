@@ -4,7 +4,7 @@
  */
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { Info } from "lucide-react"
+import { Info } from "@/components/sketch"
 import { ReactNode } from "react"
 
 interface TkInfoAlertProps {

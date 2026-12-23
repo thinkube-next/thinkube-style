@@ -3,4 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-export { TkBrandIcon } from "./TkBrandIcon"
+export { TkBrandIcon, TkProductLogo } from "./TkBrandIcon"
+
+export type { TkProduct } from "./TkBrandIcon"
+export { installThinkubeFavicon } from "./favicon"
