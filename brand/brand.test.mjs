@@ -63,3 +63,18 @@ test('new service, Lucide and character icons have no hexagon cutout mask', () =
   for(const name of ['ai','code','devops','data','infrastructure','security','application','observability','docs'])
     assert.match(read('public/icons/tk_'+name+'.svg'), /stroke=/);
 });
+
+import { sketches, svg, moduleSource } from './sketch.mjs';
+test('the React icon set and standalone SVGs match the pen drawings', () => {
+  assert.equal(read('components/sketch/drawings.ts'), moduleSource());
+  for (const [name, {d}] of Object.entries(sketches)) {
+    assert.match(d, /^M[.0-9]/);
+    assert.doesNotMatch(d, /NaN|undefined/);
+    assert.equal(read('public/icons/sketch/' + name + '.svg'), svg(name, '#102f35'));
+  }
+});
+test('existing service icon URLs serve the same interface sketches', () => {
+  for (const file of readdirSync(new URL('../public/icons/lucide/', import.meta.url))) {
+    if (file.endsWith('.svg')) assert.equal(read('public/icons/lucide/' + file), read('public/icons/sketch/' + file));
+  }
+});

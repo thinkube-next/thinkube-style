@@ -19,11 +19,6 @@ export function toSVG(name, color) {
   return source.replaceAll('currentColor', color);
 }
 
-// Ordinary UI icons no longer carry a hexagon frame.
-export function lucideToSVG(name, source, color) {
-  return source.replaceAll('currentColor', color);
-}
-
 // Existing character outlines no longer carry a frame.
 export function charToSVG(key, d, color) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-90 -90 180 180" role="img"><title>${key}</title><path d="${d}" fill="${color}"/></svg>\n`;

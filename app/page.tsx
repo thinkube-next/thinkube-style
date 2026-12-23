@@ -6,7 +6,7 @@
 import { TkPageWrapper } from "@/components/utilities";
 import { TkCard, TkCardContent, TkCardDescription, TkCardHeader, TkCardTitle } from "@/components/cards-data";
 import { TkBadge } from "@/components/buttons-badges";
-import { CheckCircle2, Palette, Shield, Layers } from "lucide-react";
+import { CheckCircle2, Palette, Shield, Layers } from "@/components/sketch";
 
 export default function Home() {
   const features = [

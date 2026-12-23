@@ -7,13 +7,13 @@
 
 import { useState, useEffect, ReactNode } from "react"
 import { Button } from "@/components/ui/button"
-import { ChevronLeft, ChevronRight, LucideIcon } from "lucide-react"
+import { ChevronLeft, ChevronRight, SketchIcon } from "@/components/sketch"
 import { TkBrandIcon, TkProductLogo } from "../brand-icons/TkBrandIcon"
 
 export interface TkNavItem {
   id: string
   label: string
-  lucideIcon?: LucideIcon
+  lucideIcon?: SketchIcon
   brandIcon?: string
   href?: string
   onClick?: () => void

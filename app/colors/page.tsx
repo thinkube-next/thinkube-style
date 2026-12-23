@@ -154,7 +154,7 @@ export default function ColorsPage() {
                       <span className="text-sm font-semibold">{opt.label}</span>
                       <code className="text-xs text-muted-foreground font-mono">{opt.hex}</code>
                     </div>
-                    <div className="flex gap-6">
+                    <div className="flex flex-wrap gap-6">
                       {icons.map((icon) => (
                         <div key={icon} className="flex flex-col items-center gap-2">
                           <TkBrandIcon icon={icon} alt={icon} size={40} color={opt.color} />

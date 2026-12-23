@@ -14,7 +14,7 @@ import type { TkNavItem } from '@/components/TkAppLayout';
 import { TkThemeToggle } from '@/components/theme';
 import { TkDocumentationLayout } from '@/components/utilities';
 import { TkToaster } from '@/components/feedback';
-import { LayoutDashboard, Component, Shield, Palette, FileText, Bell, Layers, Container, Sliders, Settings, Activity, BarChart3, Wrench, Rocket, Droplets, Ruler, Shapes } from 'lucide-react';
+import { LayoutDashboard, Component, Shield, Palette, FileText, Bell, Layers, Container, Sliders, Settings, Activity, BarChart3, Wrench, Rocket, Droplets, Ruler, Shapes } from '@/components/sketch';
 
 import HomePage from './page';
 import DesignSystemPage from './design-system/page';
@@ -32,6 +32,8 @@ import VerticalNavDemoPage from './vertical-nav-demo/page';
 import InstallationProgressDemoPage from './installation-progress-demo/page';
 import InstallerWelcomePage from './installer-welcome/page';
 import ColorsPage from './colors/page';
+import ArrowsPage from "./arrows/page";
+import { ArrowRight } from "@/components/sketch";
 import IconsPage from './icons/page';
 import TestMinimalPage from './test-minimal/page';
 
@@ -60,6 +62,7 @@ const navigationItems: TkNavItem[] = [
       { id: "utilities", label: "Utilities", lucideIcon: Wrench, href: "/utilities" },
       { id: "colors", label: "Colors", lucideIcon: Droplets, href: "/colors" },
       { id: "icons", label: "Icons", lucideIcon: Shapes, href: "/icons" },
+      { id: "arrows", label: "Arrows", lucideIcon: ArrowRight, href: "/arrows" },
     ],
   },
   {
@@ -137,6 +140,7 @@ function StyleGuide() {
             <Route path="/utilities" element={<UtilitiesPage />} />
             <Route path="/colors" element={<ColorsPage />} />
             <Route path="/icons" element={<IconsPage />} />
+            <Route path="/arrows" element={<ArrowsPage />} />
             <Route path="/brand-icons" element={<BrandIconsPage />} />
             <Route path="/vertical-nav-demo" element={<VerticalNavDemoPage />} />
             <Route path="/installation-progress-demo" element={<InstallationProgressDemoPage />} />

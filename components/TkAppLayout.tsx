@@ -8,7 +8,7 @@
 import { useEffect, useState, ReactNode, MouseEvent } from "react";
 import { TkBrandIcon, TkProductLogo } from "./brand-icons";
 import type { TkProduct } from "./brand-icons";
-import { Menu } from "lucide-react";
+import { Menu } from "@/components/sketch";
 import { TkVerticalNav } from "./navigation/TkVerticalNav";
 import type { TkNavItem } from "./navigation/TkVerticalNav";
 

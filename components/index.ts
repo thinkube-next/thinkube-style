@@ -72,3 +72,5 @@ export type { TkPlaybookExecutorProps, TkPlaybookExecutorHandle, TkPlaybookLogEn
 // Layout
 export { TkAppLayout, type TkNavItem } from "./TkAppLayout"
 
+export { TkArrow, sketchIcons, sketchIcon } from "./sketch"
+export type { TkArrowProps, SketchIcon, SketchProps } from "./sketch"

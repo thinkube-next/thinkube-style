@@ -6,7 +6,7 @@
 
 import { useEffect, useId, useRef, useState } from "react"
 import type { ReactNode } from "react"
-import { Menu } from "lucide-react"
+import { Menu } from "@/components/sketch"
 import { TkProductLogo } from "../brand-icons"
 import type { TkProduct } from "../brand-icons"
 

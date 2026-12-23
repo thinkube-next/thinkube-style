@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Loader2 } from "lucide-react"
+import { Loader2 } from "@/components/sketch"
 import { ComponentProps } from "react"
 
 type TkLoaderProps = ComponentProps<typeof Loader2> & {

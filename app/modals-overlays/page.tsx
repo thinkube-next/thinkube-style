@@ -12,7 +12,7 @@ import { TkButton } from "@/components/buttons-badges";
 import { TkInput, TkLabel, TkTextarea } from "@/components/forms-inputs";
 import { TkDialog, TkConfirmDialog, TkControlledConfirmDialog, TkTooltip } from "@/components/modals-overlays";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { AlertCircle, HelpCircle, Info, Settings, Trash2, Eye, RefreshCw } from "lucide-react";
+import { AlertCircle, HelpCircle, Info, Settings, Trash2, Eye, RefreshCw } from "@/components/sketch";
 
 export default function ModalsOverlaysPage() {
   const [showRestartDialog, setShowRestartDialog] = useState(false);

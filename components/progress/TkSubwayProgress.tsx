@@ -4,7 +4,7 @@
  */
 
 import { Badge } from "@/components/ui/badge"
-import { Check, Loader2 } from "lucide-react"
+import { Check, Loader2 } from "@/components/sketch"
 
 interface TkSubwayProgressProps {
   steps: string[]
@@ -68,6 +68,7 @@ export function TkSubwayProgress({
         <div className="relative flex justify-between">
           {steps.map((step, index) => {
             const stepNumber = index + 1
+            const position = steps.length > 1 ? index / (steps.length - 1) : 0
             const isComplete = stepNumber < current
             const isCurrent = stepNumber === current
             const isPending = stepNumber > current
@@ -89,11 +90,11 @@ export function TkSubwayProgress({
                 />
 
                 {/* Tooltip on hover */}
-                <div className="absolute bottom-full mb-2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">
-                  <div className="bg-primary text-primary-foreground text-xs px-2 py-1 rounded whitespace-nowrap">
+                <div style={{ left: `${position * 100}%`, transform: `translateX(-${position * 100}%)` }} className="absolute bottom-full mb-2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">
+                  <div className="bg-primary text-primary-foreground text-xs px-2 py-1 rounded w-max max-w-[55vw] break-words">
                     {step}
                   </div>
-                  <div className="w-2 h-2 bg-primary rotate-45 absolute left-1/2 -translate-x-1/2 -bottom-1" />
+                  <div style={{ left: `clamp(6px, ${position * 100}%, 100% - 6px)` }} className="w-2 h-2 bg-primary rotate-45 absolute -translate-x-1/2 -bottom-1" />
                 </div>
               </div>
             )

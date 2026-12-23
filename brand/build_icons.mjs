@@ -3,7 +3,8 @@
 
 // Write the Thinkube open contour icons (default: public/icons/):
 //   tk_<name>.svg            service icons drawn in icons.mjs
-//   lucide/<name>.svg        every Lucide icon stored in brand/lucide/
+//   lucide/<name>.svg        compatibility paths for existing service metadata
+//   sketch/<name>.svg        shared interface drawings
 //   chars/<key>.svg          every character in brand/chars.json
 // and, when writing to public/icons/, lib/brand-icons.ts: the name of every
 // icon there, as TkBrandIcon takes it, for pages that list them.
@@ -17,7 +18,9 @@ import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'n
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { NAMES, charToSVG, lucideToSVG, toSVG } from './icons.mjs';
+import { NAMES, charToSVG, toSVG } from './icons.mjs';
+
+import { sketches, svg, moduleSource } from './sketch.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const LUCIDE_DIR = join(here, 'lucide');
@@ -26,7 +29,7 @@ export const DEFAULT_OUT = join(here, '..', 'public', 'icons');
 export function writeLucide(names, out, color) {
   mkdirSync(join(out, 'lucide'), { recursive: true });
   for (const name of names) {
-    writeFileSync(join(out, 'lucide', `${name}.svg`), lucideToSVG(name, readFileSync(join(LUCIDE_DIR, `${name}.svg`), 'utf8'), color));
+    writeFileSync(join(out, 'lucide', `${name}.svg`), svg(name, color));
   }
 }
 
@@ -39,14 +42,17 @@ function main() {
 
   const lucide = readdirSync(LUCIDE_DIR).filter((f) => f.endsWith('.svg')).map((f) => f.slice(0, -4));
   writeLucide(lucide, out, color);
+  mkdirSync(join(out, 'sketch'), { recursive: true });
+  for (const key of Object.keys(sketches)) writeFileSync(join(out, 'sketch', key + '.svg'), svg(key, color));
 
   const chars = JSON.parse(readFileSync(join(here, 'chars.json'), 'utf8'));
   mkdirSync(join(out, 'chars'), { recursive: true });
   for (const [key, d] of Object.entries(chars)) writeFileSync(join(out, 'chars', `${key}.svg`), charToSVG(key, d, color));
 
-  console.log(`wrote ${NAMES.length} service icons, ${lucide.length} Lucide icons and ${Object.keys(chars).length} characters to ${out}`);
+  console.log(`wrote ${NAMES.length} service icons, ${Object.keys(sketches).length} sketches, ${lucide.length} aliases and ${Object.keys(chars).length} characters to ${out}`);
 
   if (out === DEFAULT_OUT) {
+    writeFileSync(join(here, '..', 'components/sketch/drawings.ts'), moduleSource());
     const listPath = join(here, '..', 'lib', 'brand-icons.ts');
     writeFileSync(listPath, iconList(lucide, Object.keys(chars)));
     console.log(`wrote the icon names to ${listPath}`);
@@ -91,6 +97,8 @@ export const iconVersion = "${iconFingerprint(DEFAULT_OUT)}"
 export const logoIcons = ${list(logos)} as const
 
 export const serviceIcons = ${list(NAMES.map((n) => `tk_${n}`))} as const
+
+export const sketchNames = ${list(Object.keys(sketches).sort().map(n => `sketch/${n}`))} as const
 
 export const lucideIcons = ${list([...lucide].sort().map((n) => `lucide/${n}`))} as const
 

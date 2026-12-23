@@ -12,6 +12,7 @@ export default function DesignSystemPage() {
       </section>
       <section className="space-y-3">
         <h2 className="text-xl font-medium">Area iconography</h2>
+        <nav className="flex gap-5 text-primary text-sm"><Link to="/icons">Interface icons</Link><Link to="/arrows">Arrow studio</Link></nav>
         <div className="flex flex-wrap items-start gap-5">
           {([["tk_ai","AI"],["tk_code","Editor"],["tk_devops","DevOps"],["tk_data","Storage"],["tk_infrastructure","Infrastructure"],["tk_security","Security"],["tk_observability","Observability"],["tk_application","Applications"],["tk_docs","Documentation"]] as const).map(([icon,label]) =>
             <div key={icon} className="flex flex-col items-center gap-2 text-xs"><TkBrandIcon icon={icon} alt="" size={32} />{label}</div>)}

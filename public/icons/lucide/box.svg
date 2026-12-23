@@ -1,17 +1,1 @@
-<!-- @license lucide-static v0.552.0 - ISC -->
-<svg
-  class="lucide lucide-box"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="#102f35"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
-  <path d="m3.3 7 8.7 5 8.7-5" />
-  <path d="M12 22V12" />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#102f35" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7Q7.2 4.12 12 2.4Q16.21 5.18 21 6.8Q21.51 11.92 20.7 17Q16.05 18.73 12 21.6Q7.2 19.89 3 17ZM3 7Q7.19 9.93 12 11.7Q16.19 8.77 21 7M12 12Q11.52 16.51 12.2 21"/></svg>

@@ -15,7 +15,7 @@ Application surfaces are subdued; light content uses #F7F9F8 and white panels, d
 ## Application UI
 - Poppins for UI, compact labels and controls, JetBrains Mono for code. Fraunces is for editorial titles and text rather than dense IDE panels.
 - Thin separators, square corners and quiet navigation. Use an action header with hamburger at the left of the logo; product identification remains visible even when the sidebar is collapsed.
-- Sketch area icons for the major capabilities: open AI nodes, curly brackets for editor, deployment, data, infrastructure, security, observability, application and documentation. Use Lucide for conventional commands and accessibility labels for icon-only controls.
+- Sketch area icons for the major capabilities: open AI nodes, curly brackets for editor, deployment, data, infrastructure, security, observability, application and documentation. Use the shared interface sketches for commands, status, navigation and extension icons. Provide accessible labels on icon-only controls.
 - Preserve operational visibility: the IDE can compose the same components for agent activity, service health, logs and jobs. This change does not remove Control or change its backend.
 
 ## Documentation
@@ -34,3 +34,8 @@ Import `thinkube-style/styles.css` and `thinkube-style/presentation.css`. The `t
 5. Check every consumer in both themes, at mobile and desktop widths, including status labels, screenshot product identity, high-density editor views and agent activity. Rebuild the style-guide app with `npm run build`.
 
 This repository is the shared source of truth. Consumer repositories, IDE syntax theme, JupyterLab theme and deployed applications must be migrated and verified separately. No Control backend or agent behavior is changed here.
+
+## Interface sketches and arrows
+Import named drawings from `thinkube-style/components/sketch` or call `sketchIcon(name)` with a kebab-case name for a dynamic extension. Unknown names render the puzzle drawing. Use 16, 20 or 24 px and inherit the surrounding text colour. Keep the approved area sketches for capabilities. Add drawings in `brand/sketch.mjs`, then run `node brand/build_icons.mjs`. Legacy SVG paths remain available.
+
+Import `TkArrow` from `thinkube-style`. Use straight, curve and elbow connectors for workflows, sweep and loop for annotations. Set direction (right, down, left, up), heads (start, end, both, none), length, signed bend, weight and dashed. Use a negative bend to mirror the route. Choose a short named arrow or chevron for compact navigation. The style guide at `/arrows` exports standalone SVGs.

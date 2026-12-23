@@ -10,7 +10,7 @@ import { TkCard, TkCardContent, TkCardDescription, TkCardHeader, TkCardTitle } f
 import { TkButton } from "@/components/buttons-badges";
 import { TkDropdownMenu, TkTabs, TkBreadcrumbs, TkFolderTabs, TkFolderTabsList, TkFolderTabsTrigger, TkFolderTabsContent } from "@/components/navigation";
 import { useState } from "react";
-import { ChevronDown, User, Settings, LogOut, FileText, HelpCircle, Home, RefreshCw, Eye, AlertCircle, StopCircle } from "lucide-react";
+import { ChevronDown, User, Settings, LogOut, FileText, HelpCircle, Home, RefreshCw, Eye, AlertCircle, StopCircle } from "@/components/sketch";
 
 export default function NavigationPage() {
   const [activeTab, setActiveTab] = useState("overview");
@@ -320,12 +320,12 @@ export default function NavigationPage() {
         {/* Time Range Filter Example */}
         <TkCard className="mt-6">
           <TkCardHeader>
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <TkCardTitle>Health History</TkCardTitle>
                 <TkCardDescription>Folder tabs as filter controls (like in Service Details)</TkCardDescription>
               </div>
-              <TkFolderTabs value={timeRange} onValueChange={setTimeRange}>
+              <TkFolderTabs className="min-w-0" value={timeRange} onValueChange={setTimeRange}>
                 <TkFolderTabsList>
                   <TkFolderTabsTrigger value="hour">Last Hour</TkFolderTabsTrigger>
                   <TkFolderTabsTrigger value="day">Last Day</TkFolderTabsTrigger>
