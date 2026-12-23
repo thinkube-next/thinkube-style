@@ -19,6 +19,7 @@ interface TkAppLayoutProps {
   onItemClick?: (id: string) => void;
   renderLink?: (props: { to: string; className: string; children: ReactNode }) => ReactNode;
   product?: TkProduct;
+  applicationTitle?: string;
   logoIcon?: string;
   logoText?: string;
   topBarTitle?: string;
@@ -54,6 +55,7 @@ export function TkAppLayout({
   onItemClick,
   renderLink,
   product = "thinkube",
+  applicationTitle,
   logoIcon = "tk_logo",
   logoText = "thinkube",
   topBarTitle,
@@ -105,8 +107,8 @@ export function TkAppLayout({
 
   return (
     <div className="flex h-dvh flex-col bg-background">
-      <header className="h-14 shrink-0 bg-background border-b border-border flex items-center justify-between gap-3 px-3 md:px-4">
-        <div className="flex items-center gap-3 min-w-0">
+      <header className={`shrink-0 bg-background border-b border-border flex items-center justify-between gap-3 px-3 md:px-4 ${applicationTitle ? "min-h-14 flex-wrap gap-y-0 py-1" : "h-14"}`}>
+        <div className={`flex items-center gap-3 min-w-0 ${applicationTitle ? "flex-[1_1_18rem]" : ""}`}>
           <button
             type="button"
             aria-label={isPhone ? "Toggle navigation" : collapsed ? "Expand navigation" : "Collapse navigation"}
@@ -124,16 +126,21 @@ export function TkAppLayout({
               <span className="text-sm font-semibold">{logoText}</span>
             </span>
           )}
+          {applicationTitle && (
+            <span className="shrink-0 max-w-[40vw] truncate text-sm font-medium text-[var(--brand-mark)]">
+              {applicationTitle.replace(/^thinkube\s+/i, "")}
+            </span>
+          )}
           {topBarLeftContent}
           {topBarTitle && <h1 className="border-l border-border pl-3 text-sm font-medium truncate">{topBarTitle}</h1>}
         </div>
-        <div className="flex items-center gap-2 shrink-0">{topBarContent}</div>
+        <div className="ml-auto flex items-center gap-2 shrink-0">{topBarContent}</div>
       </header>
 
-      <div className="flex flex-1 min-h-0">
+      <div className="relative flex flex-1 min-h-0">
         {!isPhone && nav}
         {isPhone && drawerOpen && (
-          <div className="fixed inset-x-0 bottom-0 top-14 z-50 flex" onClickCapture={closeOnLink}>
+          <div className="absolute inset-0 z-50 flex" onClickCapture={closeOnLink}>
             {nav}
             <button type="button" aria-label="Close navigation" className="flex-1 bg-black/40" onClick={() => setDrawerOpen(false)} />
           </div>
