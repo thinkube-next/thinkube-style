@@ -22,7 +22,7 @@ import {
   tkToast,
 } from "@/components/feedback";
 import { TkButton, TkLoadingButton } from "@/components/buttons-badges";
-import { Download, Terminal, Sparkles } from "lucide-react";
+import { Download, Terminal, Sparkles } from "@/components/sketch";
 import { useState, useEffect } from "react";
 
 export default function FeedbackPage() {

@@ -78,7 +78,7 @@ export default function InstallationProgressDemo() {
       title="Installation Progress Indicators"
       description="Side-by-side comparison of the 5 progress components driving the same installation sequence"
     >
-      <div className="mb-6 flex gap-3">
+      <div className="mb-6 flex flex-wrap gap-3">
         <TkLoadingButton loading={isRunning} onClick={startDemo}>
           {isRunning ? "Running..." : "Start Demo"}
         </TkLoadingButton>

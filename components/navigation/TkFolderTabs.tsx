@@ -38,7 +38,7 @@ const TkFolderTabsList = React.forwardRef<
   <TabsPrimitive.List
     ref={ref}
     className={cn(
-      "inline-flex items-end gap-1",
+      "inline-flex max-w-full overflow-x-auto items-end gap-1",
       className
     )}
     {...props}

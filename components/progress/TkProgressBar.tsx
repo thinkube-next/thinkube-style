@@ -4,7 +4,7 @@
  */
 
 import { Badge } from "@/components/ui/badge"
-import { Check, Loader2 } from "lucide-react"
+import { Check, Loader2 } from "@/components/sketch"
 
 interface TkProgressBarProps {
   current: number

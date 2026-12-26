@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Check, Download, Trash2 } from "lucide-react"
+import { Check, Download, Trash2 } from "@/components/sketch"
 import { TkCard, TkCardHeader, TkCardContent } from "@/components/cards-data"
 import { TkBadge, TkButton } from "@/components/buttons-badges"
 import { TkWarningAlert } from "@/components/feedback"

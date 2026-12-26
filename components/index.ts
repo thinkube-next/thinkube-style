@@ -39,7 +39,7 @@ export {
 export { TkProgress, TkLoader, TkInfoAlert, TkSuccessAlert, TkWarningAlert, TkErrorAlert, TkStatusIndicator, TkCodeBlock, TkAlert, TkAlertTitle, TkAlertDescription, TkToaster, tkToast } from "./feedback"
 
 // Brand Icons
-export { TkBrandIcon } from "./brand-icons"
+export { TkBrandIcon, TkProductLogo } from "./brand-icons"
 
 // Progress Indicators
 export { TkProgressBar, TkProgressBarWithRecentSteps, TkSubwayProgress, TkStepList, TkDotProgress } from "./progress"
@@ -51,7 +51,7 @@ export { TkDialog, TkConfirmDialog, TkTooltip } from "./modals-overlays"
 export { TkVerticalNav, TkBreadcrumbs, TkDropdownMenu, TkTabs } from "./navigation"
 
 // Utilities
-export { TkSeparator, TkAvatar, TkPageWrapper } from "./utilities"
+export { TkSeparator, TkAvatar, TkPageWrapper, TkDocumentationLayout } from "./utilities"
 
 // Service Cards
 export { TkServiceCard } from "./service-cards"
@@ -71,3 +71,6 @@ export type { TkPlaybookExecutorProps, TkPlaybookExecutorHandle, TkPlaybookLogEn
 
 // Layout
 export { TkAppLayout, type TkNavItem } from "./TkAppLayout"
+
+export { TkArrow, sketchIcons, sketchIcon } from "./sketch"
+export type { TkArrowProps, SketchIcon, SketchProps } from "./sketch"

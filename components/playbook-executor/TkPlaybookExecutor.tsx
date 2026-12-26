@@ -6,7 +6,7 @@
 'use client'
 
 import { useState, useEffect, useRef, useCallback, forwardRef, useImperativeHandle } from 'react'
-import { Loader2, Copy, Check } from 'lucide-react'
+import { Loader2, Copy, Check } from '@/components/sketch'
 import {
   TkDialogRoot,
   TkDialogContent,

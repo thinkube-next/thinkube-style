@@ -6,7 +6,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowDown, ArrowUp, LucideIcon } from "lucide-react";
+import { ArrowDown, ArrowUp, SketchIcon } from "@/components/sketch";
 import { cn } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -16,7 +16,7 @@ interface StatCardProps extends React.HTMLAttributes<HTMLDivElement> {
   title: string;
   value: string | number;
   description?: string;
-  icon?: LucideIcon;
+  icon?: SketchIcon;
   trend?: {
     value: number;
     direction: TrendDirection;

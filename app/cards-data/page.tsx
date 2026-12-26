@@ -15,7 +15,7 @@ import { TkAvatar } from "@/components/utilities";
 import { TkStatCard } from "@/components/cards-data";
 import { TkStatusIndicator } from "@/components/feedback";
 import { TkGpuBadge } from "@/components/buttons-badges";
-import { Activity, Database, Cpu, HardDrive, Users, Server, Zap } from "lucide-react";
+import { Activity, Database, Cpu, HardDrive, Users, Server, Zap } from "@/components/sketch";
 
 export default function CardsDataPage() {
   return (

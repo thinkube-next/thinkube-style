@@ -4,7 +4,7 @@
  */
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { AlertTriangle } from "lucide-react"
+import { AlertTriangle } from "@/components/sketch"
 import { ReactNode } from "react"
 
 interface TkWarningAlertProps {

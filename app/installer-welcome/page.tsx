@@ -10,7 +10,7 @@ import { TkAlert, TkAlertDescription } from "@/components/feedback"
 import { TkButton } from "@/components/buttons-badges"
 import { TkPageWrapper } from "@/components/utilities"
 import { TkBrandIcon } from "@/components/brand-icons"
-import { Info, CheckCircle2, ChevronRight } from "lucide-react"
+import { Info, CheckCircle2, ChevronRight } from "@/components/sketch"
 
 export default function Welcome() {
   return (

@@ -5,7 +5,7 @@
 
 "use client";
 
-import { Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "@/components/sketch";
 import { useTkTheme } from "./theme-provider";
 import { Button } from "@/components/ui/button";
 

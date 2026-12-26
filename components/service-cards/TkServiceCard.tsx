@@ -18,7 +18,7 @@ import {
   Cpu,
   FileText,
   Box,
-} from "lucide-react"
+} from "@/components/sketch"
 import { TkCard, TkCardHeader, TkCardTitle, TkCardContent, TkCardFooter } from "@/components/cards-data"
 import { TkButton, TkBadge, TkGpuBadge } from "@/components/buttons-badges"
 import { TkSwitch } from "@/components/forms-inputs"
@@ -113,7 +113,7 @@ function isWebUrl(url?: string): boolean {
   return true
 }
 
-/** Category-to-icon fallback map (lucide). */
+/** Category-to-icon fallback map. */
 const categoryIconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   infrastructure: Server,
   development: Code,

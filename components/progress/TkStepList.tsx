@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Check, Loader2, Circle } from "lucide-react"
+import { Check, Loader2, Circle } from "@/components/sketch"
 
 interface TkStepListProps {
   steps: string[]

@@ -2,7 +2,7 @@
   "name": "thinkube-style",
   "version": "0.1.0",
   "description": "React component library and style guide for Thinkube applications, built with Vite and shadcn/ui",
-  "author": "Alejandro Martínez Corriá",
+  "author": "Alejandro Mart\u00ednez Corri\u00e1",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -29,7 +29,15 @@
     "README.md",
     "LICENSE",
     "tailwind.config.ts",
-    "postcss.config.mjs"
+    "postcss.config.mjs",
+    "fonts.css",
+    "fonts",
+    "documentation.css",
+    "presentation.css",
+    "public/icons",
+    "public/media",
+    "brand/README.md",
+    "brand/DESIGN_SYSTEM.md"
   ],
   "exports": {
     ".": {
@@ -48,7 +56,12 @@
       "require": "./dist/lib/*.js"
     },
     "./styles.css": "./styles.css",
-    "./tailwind-palette.css": "./tailwind-palette.css"
+    "./tailwind-palette.css": "./tailwind-palette.css",
+    "./fonts.css": "./fonts.css",
+    "./documentation.css": "./documentation.css",
+    "./presentation.css": "./presentation.css",
+    "./icons/*": "./public/icons/*",
+    "./media/*": "./public/media/*"
   },
   "scripts": {
     "dev": "vite",
@@ -57,7 +70,8 @@
     "prepare": "npm run build:lib",
     "prepublishOnly": "npm run build:lib",
     "preview": "vite preview",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:brand": "node --test brand/brand.test.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

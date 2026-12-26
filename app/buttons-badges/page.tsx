@@ -9,7 +9,7 @@ import { TkPageWrapper } from "@/components/utilities";
 import { TkCard, TkCardContent, TkCardDescription, TkCardHeader, TkCardTitle } from "@/components/cards-data";
 import { TkButton, TkLoadingButton } from "@/components/buttons-badges";
 import { TkBadge, TkGpuBadge } from "@/components/buttons-badges";
-import { Heart, Download, Trash2, Plus, Settings, Save, RefreshCw, Pencil } from "lucide-react";
+import { Heart, Download, Trash2, Plus, Settings, Save, RefreshCw, Pencil } from "@/components/sketch";
 import { useState } from "react";
 
 export default function ButtonsBadgesPage() {

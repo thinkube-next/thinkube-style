@@ -12,12 +12,12 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { LucideIcon } from "lucide-react"
+import { SketchIcon } from "@/components/sketch"
 import { ReactNode } from "react"
 
 interface TkDropdownMenuItem {
   label: string
-  icon?: LucideIcon
+  icon?: SketchIcon
   onClick?: () => void
   variant?: "default" | "destructive"
 }
