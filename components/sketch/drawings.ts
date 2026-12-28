@@ -92,8 +92,8 @@ export const XCircle = drawIcon("XCircle", "M12 2.3C-1 2-1 22 12.4 21.7C25 21.5 
 export const Zap = drawIcon("Zap", "M14 2Q9.71 8.15 4 13Q7.57 13.67 11.2 13.4Q11.16 17.78 10 22Q14 17 20 10.4Q16.53 9.74 13 10Z")
 export const ZapOff = drawIcon("ZapOff", "M14 2Q9.71 8.15 4 13Q7.57 13.67 11.2 13.4Q11.16 17.78 10 22Q14 17 20 10.4Q16.53 9.74 13 10ZM2 2Q13.3 10.7 22 22")
 export const NotebookRun = drawIcon("NotebookRun", "M4.6 3Q12 2.4 19 2.8Q21 2.8 20.8 5Q21.56 12.02 20.5 19Q20.5 21.3 18.5 21.2Q11.39 20.38 4.3 21.4ZM2 7H6.5M2 12H6.4M2 17H6.3M10.5 7.3Q13.9 8.79 16.8 11.1Q13.37 12.43 10.4 14.6ZM10.4 17.8Q13.5 17.4 16.6 17.8")
-export const Tandem = drawIcon("Tandem", "M8.8 5.3a3.2 3.35 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M12 8.6Q12.51 12.5 12 16.4M4 16.5Q4 12.2 8 12Q12 12.52 16 12Q20 12 20 16.5M1.6 19a2.4 2.55 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M9.6 19a2.4 2.55 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M17.6 19a2.4 2.55 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0")
-export const TeamLead = drawIcon("TeamLead", "M8.5 6a3.5 3.65 0 1 0 7 0a3.5 3.5 0 1 0 -7 0M6 21Q6.3 13 12 13Q18 13 18.2 21M5.2 7Q2.2 7 2.3 10Q2.5 13 5.6 12.7M18.8 7Q21.7 7 21.6 10Q21.5 13 18.5 12.7M1.5 20Q1.5 16.9 4.2 16.4M19.9 16.4Q22.4 17 22.5 20")
+export const Tandem = drawIcon("Tandem", "M1 17.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0M16 17.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0M4.5 17.5Q5.33 14.09 7 11Q12 11.65 17 11Q18.67 14.09 19.5 17.5M9 17.5Q7.49 13.49 5 10L8 7L11 10M16 17.5Q13.51 14.01 12 10L15 7L18 10H20M8.8 3.6a.8 .8 0 1 0 1.6 0a.8 .8 0 1 0 -1.6 0M16 3.6a.8 .8 0 1 0 1.6 0a.8 .8 0 1 0 -1.6 0")
+export const TandemPrompts = drawIcon("TandemPrompts", "M2 2L5 5L2 8M7 7H10M2 16L5 19L2 22M7 21H10M13 8Q15.26 9.74 17 12Q14.74 13.74 13 16M19 15H22")
 export const NotebookText = drawIcon("NotebookText", "M3 5Q2 3 5 3.2Q12.49 2.13 20 3Q22 3 21.4 6Q20.36 12.47 21 19Q21 21.5 18 21Q11.02 22.06 4 21.3Q2 21 2.6 18ZM8 12Q12.01 12.42 16 11.8M8 16Q11 15.6 14 16M7 3Q8.17 12 7 21M2 8H5M2 14H5M10 7Q13.5 7.46 17 7")
 export const Radio = drawIcon("Radio", "M10 12a2 2.15 0 1 0 4 0a2 2 0 1 0 -4 0M7 7Q2 12 7 17M17 7Q22 12 17 17M5 4Q-2 12 5 20M19 4Q26 12 19 20")
 export const BotMessageSquare = drawIcon("BotMessageSquare", "M3 6Q11.98 4.68 21 5.7Q20.2 11.85 21 18Q15.5 18.71 10 18Q6.74 19.61 4 22L5 18H3ZM12 6V2M9 11V13M15 11V13")
@@ -205,7 +205,7 @@ export const sketchIcons = {
   "zap-off": ZapOff,
   "notebook-run": NotebookRun,
   "tandem": Tandem,
-  "team-lead": TeamLead,
+  "tandem-prompts": TandemPrompts,
   "notebook-text": NotebookText,
   "radio": Radio,
   "bot-message-square": BotMessageSquare,
