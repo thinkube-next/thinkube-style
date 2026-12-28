@@ -1,0 +1,1 @@
+Tandem bicycle and planes in brand/sketch.mjs, components/sketch/drawings.ts, lib/brand-icons.ts and public/icons/sketch/{tandem,tandem-prompts,tandem-planes}.svg. Run npm run test:brand and inspect the rendered icons in both themes, including enlarged 24 px samples.
