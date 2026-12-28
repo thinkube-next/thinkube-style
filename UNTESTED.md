@@ -1,0 +1,1 @@
+Approved tandem riders in brand/sketch.mjs, components/sketch/drawings.ts, lib/brand-icons.ts and public/icons/sketch/{tandem,tandem-planes}.svg. Run npm run test:brand and compare the icons to the approved drawings from 1cabee8.
