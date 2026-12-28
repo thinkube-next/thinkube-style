@@ -7,7 +7,7 @@
 // The name of every icon in public/icons/, as <TkBrandIcon icon="..."> takes it.
 
 /** Fingerprint of the icon files; TkBrandIcon adds it to each icon address. */
-export const iconVersion = "4c3df5cd35ec"
+export const iconVersion = "334096b62f95"
 
 export const logoIcons = [
   "tk_ai_studio_logo",
@@ -102,6 +102,7 @@ export const sketchNames = [
   "sketch/monitor",
   "sketch/moon",
   "sketch/more-horizontal",
+  "sketch/notebook-run",
   "sketch/notebook-text",
   "sketch/package",
   "sketch/package-open",
@@ -132,6 +133,8 @@ export const sketchNames = [
   "sketch/star",
   "sketch/stop-circle",
   "sketch/sun",
+  "sketch/tandem",
+  "sketch/team-lead",
   "sketch/terminal",
   "sketch/trash-2",
   "sketch/unplug",
