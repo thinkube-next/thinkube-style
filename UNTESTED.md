@@ -1,1 +1,0 @@
-IDE icons in brand/sketch.mjs, components/sketch/drawings.ts, lib/brand-icons.ts and public/icons/sketch/{notebook-run,tandem,team-lead}.svg. Run npm run test:brand and review both themes at 16, 24, 48 and 128 px.
