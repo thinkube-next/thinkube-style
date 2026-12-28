@@ -1,1 +1,0 @@
-Revised Tandem options in brand/sketch.mjs, components/sketch/drawings.ts, lib/brand-icons.ts and public/icons/sketch/{tandem,tandem-prompts,team-lead}.svg. Run npm run test:brand and inspect both themes at 16, 24, 48 and 128 px.
